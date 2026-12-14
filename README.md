@@ -72,3 +72,8 @@ None.
 - Izaro's line when the ascendancy is chosen is 3.29's file (not checked).
 - A Warden character's saved tree is not converted. Refund its ascendancy points (or start a new Ranger) after
   installing: what the server does with Warden-only nodes still allocated (now outside the graph) is not checked.
+
+## License
+
+Public domain, under the [Unlicense](LICENSE), except `core-patch/*.patch`: they change LocalExile's source, so they
+stay under LocalExile's GPL-2.0 license.
