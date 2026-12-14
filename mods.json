@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "mods": [
+    {
+      "id": "raiderascendancy",
+      "name": "Raider Ascendancy",
+      "description": "Brings back the Ranger's Raider ascendancy as it was in 3.24 in place of the Warden: its 13 nodes, layout, names, icons, texts, tree background and effects, on the server and in the client's passive tree (Passive Multiplier scales it like any ascendancy). Needs LocalExile with its core patch (core-patch/).",
+      "author": "Pyrolyzed",
+      "version": "1.0.3",
+      "compatibleClientVersions": [
+        "0.7.3-beta"
+      ],
+      "kind": "feature",
+      "type": "script",
+      "path": "mods/raiderascendancy",
+      "depends": [
+        "Game"
+      ],
+      "leagues": "all",
+      "settings": false
+    }
+  ]
+}

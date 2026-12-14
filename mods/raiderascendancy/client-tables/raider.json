@@ -1,0 +1,1365 @@
+{
+  "comment": "Raider Ascendancy: the Raider of Path of Exile 3.24 in place of the Warden. Written by tools/RaiderEdits from RaiderData.cs; do not edit.",
+  "edits": [
+    {
+      "table": "Ascendancy",
+      "where": {
+        "Id": "Raider"
+      },
+      "set": {
+        "Name": "Raider",
+        "FlavourText": "No hunt is complete without\r\nthe gutting and the skinning.",
+        "RGBFlavourTextColour": "124,179,118",
+        "CoordinateRect": "365,965,900,1250"
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaiderStart",
+        "PassiveSkillGraphId": 58427
+      },
+      "set": {
+        "Name": "Raider",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/damage.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [],
+        "Stat1Value": 0,
+        "Stat2Value": 0,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider5",
+        "PassiveSkillGraphId": 27536
+      },
+      "set": {
+        "Name": "Evasion, Onslaught Effect",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedAttackSpeed.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "onslaught_effect_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 15,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider6",
+        "PassiveSkillGraphId": 4849
+      },
+      "set": {
+        "Name": "Rapid Assault",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/AvatarOfOnslaught.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_should_have_onslaught_from_stat"
+            }
+          }
+        ],
+        "Stat1Value": 1,
+        "Stat2Value": 0,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider7",
+        "PassiveSkillGraphId": 12146
+      },
+      "set": {
+        "Name": "Evasion, Onslaught Effect",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedAttackSpeed.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "onslaught_effect_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 15,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider8",
+        "PassiveSkillGraphId": 11597
+      },
+      "set": {
+        "Name": "Avatar of the Chase",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/RapidAssault.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "onslaught_effect_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "raider_chance_to_evade_attacks_\u002B%_final_during_onslaught"
+            }
+          }
+        ],
+        "Stat1Value": 100,
+        "Stat2Value": 10,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider3",
+        "PassiveSkillGraphId": 5926
+      },
+      "set": {
+        "Name": "Evasion, Frenzy Charge Duration",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedFrenzyChargeDuration.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_frenzy_charge_duration_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 15,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider2",
+        "PassiveSkillGraphId": 31364
+      },
+      "set": {
+        "Name": "Way of the Poacher",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/AvatarOfFrenzy.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "add_frenzy_charge_on_kill_%_chance"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "gain_frenzy_charge_on_hitting_rare_or_unique_enemy_%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "max_frenzy_charges"
+            }
+          }
+        ],
+        "Stat1Value": 20,
+        "Stat2Value": 20,
+        "Stat3Value": 1,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider1",
+        "PassiveSkillGraphId": 53421
+      },
+      "set": {
+        "Name": "Evasion, Frenzy Charge Duration",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedFrenzyChargeDuration.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_frenzy_charge_duration_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 15,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider4",
+        "PassiveSkillGraphId": 16848
+      },
+      "set": {
+        "Name": "Avatar of the Slaughter",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/WayOfThePoacher.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%_per_frenzy_charge"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "movement_velocity_\u002B%_per_frenzy_charge"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_attack_speed_\u002B%_per_frenzy_charge"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "attack_damage_\u002B%_per_frenzy_charge"
+            }
+          }
+        ],
+        "Stat1Value": 10,
+        "Stat2Value": 4,
+        "Stat3Value": 4,
+        "Stat4Value": 10,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider9",
+        "PassiveSkillGraphId": 24432
+      },
+      "set": {
+        "Name": "Evasion, Elemental Damage",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedElementalDamage.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "elemental_damage_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 10,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider10",
+        "PassiveSkillGraphId": 33645
+      },
+      "set": {
+        "Name": "Quartz Infusion",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/AvatarOfPhasing.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_spell_suppression_chance_%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "phase_through_objects"
+            }
+          }
+        ],
+        "Stat1Value": 40,
+        "Stat2Value": 1,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider11",
+        "PassiveSkillGraphId": 15550
+      },
+      "set": {
+        "Name": "Evasion, Elemental Damage",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/IncreasedElementalDamage.dds",
+        "IsNotable": false,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "evasion_rating_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "elemental_damage_\u002B%"
+            }
+          }
+        ],
+        "Stat1Value": 15,
+        "Stat2Value": 10,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider12",
+        "PassiveSkillGraphId": 55509
+      },
+      "set": {
+        "Name": "Avatar of the Veil",
+        "Icon_DDSFile": "Art/2DArt/SkillIcons/passives/Raider/QuartzInfusion.dds",
+        "IsNotable": true,
+        "FlavourText": "",
+        "ReminderStrings": [],
+        "PassiveSkillBuffs": [],
+        "GrantedEffectsPerLevel": null,
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "avoid_elemental_ailments_%_while_phasing"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "nearby_enemies_all_exposure_%_while_phasing"
+            }
+          }
+        ],
+        "Stat1Value": 50,
+        "Stat2Value": -20,
+        "Stat3Value": 0,
+        "Stat4Value": 0,
+        "Stat5Value": 0,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider13",
+        "PassiveSkillGraphId": 2060
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider14",
+        "PassiveSkillGraphId": 58650
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider15",
+        "PassiveSkillGraphId": 61761
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider16",
+        "PassiveSkillGraphId": 63940
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider17",
+        "PassiveSkillGraphId": 29662
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider18",
+        "PassiveSkillGraphId": 40104
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider19",
+        "PassiveSkillGraphId": 36958
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider20",
+        "PassiveSkillGraphId": 24214
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyRaider21",
+        "PassiveSkillGraphId": 19488
+      },
+      "set": {
+        "AscendancyKey": null,
+        "GrantedEffectsPerLevel": null,
+        "PassiveSkillBuffs": []
+      },
+      "expect": 1
+    },
+    {
+      "table": "PassiveSkills",
+      "where": {
+        "Id": "AscendancyAscendant34"
+      },
+      "set": {
+        "Name": "Raider",
+        "Stats": [
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_spell_suppression_chance_%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "base_movement_velocity_\u002B%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "gain_onslaught_while_frenzy_charges_full"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "gain_frenzy_charge_on_hitting_rare_or_unique_enemy_%"
+            }
+          },
+          {
+            "row": "Stats",
+            "where": {
+              "Id": "phase_through_objects"
+            }
+          }
+        ],
+        "Stat1Value": 20,
+        "Stat2Value": 10,
+        "Stat3Value": 1,
+        "Stat4Value": 10,
+        "Stat5Value": 1,
+        "HasHardmodeAlternate": false,
+        "NameHardmode": "",
+        "StatsHardmode": [],
+        "Stat1ValueHardmode": 0,
+        "Stat2ValueHardmode": 0,
+        "Stat3ValueHardmode": 0,
+        "Stat4ValueHardmode": 0,
+        "Stat5ValueHardmode": 0,
+        "BuffsHardmode": [],
+        "GrantedEffectsPerLevelHardmode": null
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 58427
+      },
+      "set": {
+        "adjacent": [
+          5926,
+          24432,
+          27536,
+          50459
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 27536
+      },
+      "set": {
+        "adjacent": [
+          4849,
+          58427
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 27536
+      },
+      "set": {
+        "orbit": 2,
+        "orbitIndex": 0
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 4849
+      },
+      "set": {
+        "adjacent": [
+          12146,
+          27536
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 4849
+      },
+      "set": {
+        "orbit": 3,
+        "orbitIndex": 0
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 12146
+      },
+      "set": {
+        "adjacent": [
+          4849,
+          11597
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 12146
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 0
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 11597
+      },
+      "set": {
+        "adjacent": [
+          12146
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 11597
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 2
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 5926
+      },
+      "set": {
+        "adjacent": [
+          31364,
+          58427
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 5926
+      },
+      "set": {
+        "orbit": 2,
+        "orbitIndex": 11
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 31364
+      },
+      "set": {
+        "adjacent": [
+          5926,
+          53421
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 31364
+      },
+      "set": {
+        "orbit": 3,
+        "orbitIndex": 11
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 53421
+      },
+      "set": {
+        "adjacent": [
+          16848,
+          31364
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 53421
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 27
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 16848
+      },
+      "set": {
+        "adjacent": [
+          53421
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 16848
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 30
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 24432
+      },
+      "set": {
+        "adjacent": [
+          33645,
+          58427
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 24432
+      },
+      "set": {
+        "orbit": 2,
+        "orbitIndex": 13
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 33645
+      },
+      "set": {
+        "adjacent": [
+          15550,
+          24432
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 33645
+      },
+      "set": {
+        "orbit": 3,
+        "orbitIndex": 13
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 15550
+      },
+      "set": {
+        "adjacent": [
+          33645,
+          55509
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 15550
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 33
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 55509
+      },
+      "set": {
+        "adjacent": [
+          15550
+        ]
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 55509
+      },
+      "set": {
+        "orbit": 4,
+        "orbitIndex": 37
+      },
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 2060
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 2060
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 58650
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 58650
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 61761
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 61761
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 63940
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 63940
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 29662
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 29662
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 40104
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 40104
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 36958
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 36958
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 24214
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 24214
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_nodes",
+      "where": {
+        "graph": {
+          "row": "passive_graphs",
+          "where": {
+            "graph": "normal"
+          }
+        },
+        "id": 19488
+      },
+      "delete": true,
+      "expect": 1
+    },
+    {
+      "table": "passive_graph_group_nodes",
+      "where": {
+        "id": 19488
+      },
+      "delete": true,
+      "expect": 1
+    }
+  ]
+}

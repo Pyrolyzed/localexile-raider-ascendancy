@@ -1,0 +1,343 @@
+diff --git a/Modules/Core/Game/Combat/EnemyDebuffs.Rules.cs b/Modules/Core/Game/Combat/EnemyDebuffs.Rules.cs
+index fedca4911..821736e70 100644
+--- a/Modules/Core/Game/Combat/EnemyDebuffs.Rules.cs
++++ b/Modules/Core/Game/Combat/EnemyDebuffs.Rules.cs
+@@ -734,6 +734,14 @@ public static partial class Game
+                 ? InflictedExposure(playerStats.GetValueOrDefault, DamageType.Cold, DefaultExposure) : 0,
+             Lightning: alive && heraldryLightning
+                 ? InflictedExposure(playerStats.GetValueOrDefault, DamageType.Lightning, DefaultExposure) : 0);
++        // Raider's Avatar of the Veil: "Nearby Enemies have Fire, Cold and Lightning Exposure while you have Phasing,
++        // applying -20% to those Resistances" (the stat's value is the magnitude); the strongest Exposure of each element wins.
++        int phasingExposure = alive && player.IsPhasing ? playerStats.GetValueOrDefault(Stat.NearbyEnemiesAllExposurePctWhilePhasing) : 0;
++        if (phasingExposure < 0)
++            nearbyExposures = (
++                Math.Min(nearbyExposures.Fire, InflictedExposure(playerStats.GetValueOrDefault, DamageType.Fire, phasingExposure)),
++                Math.Min(nearbyExposures.Cold, InflictedExposure(playerStats.GetValueOrDefault, DamageType.Cold, phasingExposure)),
++                Math.Min(nearbyExposures.Lightning, InflictedExposure(playerStats.GetValueOrDefault, DamageType.Lightning, phasingExposure)));
+         // Ramako, Sun's Light (Chieftain) & Settling Ash (tree notable): stationary-conditioned radius-0 templates.
+         int? ramakoFireDotResist = null;
+         bool settlingAsh = false;
+diff --git a/Modules/Core/Game/Passive/Progression.cs b/Modules/Core/Game/Passive/Progression.cs
+index 4fc7ddd3b..bfc589489 100644
+--- a/Modules/Core/Game/Passive/Progression.cs
++++ b/Modules/Core/Game/Passive/Progression.cs
+@@ -1387,6 +1387,7 @@ public static partial class Game
+                 && !(Stat.CannotBeBlinded is var blindImmunity && curseInputs.GetValueOrDefault(blindImmunity) != 0),
+         };
+         var phaseInputs = curseInputs;
++        SetPassivePhasing(player, passives.GetValueOrDefault(Stat.PhaseThroughObjects) > 0);
+         conditionFlags = RequalifyAvatarOfFire(player, RequalifyElusive(player,
+             RequalifyHerEmbrace(player, conditionFlags, active, phaseInputs), phaseInputs, active), phaseInputs, active);
+         conditionFlags = RequalifySourcePhasing(player, conditionFlags, phaseInputs, recentEvents, auraEffects, conditionNow);
+diff --git a/Modules/Core/Game/Player/ChargeOnslaught.cs b/Modules/Core/Game/Player/ChargeOnslaught.cs
+index a1044d8c1..226e83e6e 100644
+--- a/Modules/Core/Game/Player/ChargeOnslaught.cs
++++ b/Modules/Core/Game/Player/ChargeOnslaught.cs
+@@ -7,6 +7,7 @@ public static partial class Game
+     static readonly (uint Stat, string Condition)[] SourceOnslaughtPredicates =
+     [
+         (MaximumEnduranceOnslaught, "_while_at_maximum_endurance_charges"),
++        (Stat.GainOnslaughtWhileFrenzyChargesFull, "_while_at_maximum_frenzy_charges"),
+         (Stat.GainOnslaughtWhileOnLowLife, "_while_on_low_life"),
+         (Stat.GainOnslaughtWhileNotOnLowMana, "_while_not_on_low_mana"),
+         (Stat.GainOnslaughtWhileYouHaveFortify, "_while_you_have_fortify"),
+diff --git a/Modules/Core/Game/Player/SourcePhasing.cs b/Modules/Core/Game/Player/SourcePhasing.cs
+index b92d0ef1c..0379c7f77 100644
+--- a/Modules/Core/Game/Player/SourcePhasing.cs
++++ b/Modules/Core/Game/Player/SourcePhasing.cs
+@@ -1,5 +1,15 @@
+ public static partial class Game
+ {
++    /// <summary>Whether the player's passives (the tree, its jewels and anointments) grant Phasing outright, as the Raider's
++    /// Quartz Infusion does: recorded where the stat build sums them, because the stat views read here may already hold
++    /// the phase_through_objects the server sets while the player is phasing (Progression), which would keep it on.</summary>
++    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Player, System.Runtime.CompilerServices.StrongBox<bool>> PassivePhasing = new();
++
++    static void SetPassivePhasing(Player player, bool phasing) =>
++        PassivePhasing.AddOrUpdate(player, new System.Runtime.CompilerServices.StrongBox<bool>(phasing));
++
++    static bool HasPassivePhasing(Player player) => PassivePhasing.TryGetValue(player, out var box) && box.Value;
++
+     static IReadOnlyDictionary<string, bool> RequalifySourcePhasing(Player player,
+         IReadOnlyDictionary<string, bool> captured, IReadOnlyDictionary<uint, int> sources,
+         IReadOnlySet<string> recent,
+@@ -8,7 +18,8 @@ public static partial class Game
+         captured = RequalifyChargeOnslaught(player, captured, sources);
+         int Get(uint key) => sources.GetValueOrDefault(key);
+         bool source = CurrentGameWork && !player.Closed && !player.LeavingArea && player.PlayerLife > 0
+-            && (Get(Stat.GainPhasingWhileYouHaveLowLife) > 0 && captured.GetValueOrDefault("_while_on_low_life")
++            && (HasPassivePhasing(player)
++                || Get(Stat.GainPhasingWhileYouHaveLowLife) > 0 && captured.GetValueOrDefault("_while_on_low_life")
+                 || Get(Stat.GainPhasingIfEnemyKilledRecently) > 0 && recent.Contains(StatConditions.KilledEnemy)
+                 || Get(Stat.PhasingIfBlockedRecently) > 0 && recent.Contains(StatConditions.Blocked)
+                 || Get(Stat.GainPhasingWhileYouHaveOnslaught) > 0 && captured.GetValueOrDefault("_while_have_onslaught")
+diff --git a/src/GameServer.Gateway/Combat/ChargeEffects.cs b/src/GameServer.Gateway/Combat/ChargeEffects.cs
+index b69ff87e7..93398af52 100644
+--- a/src/GameServer.Gateway/Combat/ChargeEffects.cs
++++ b/src/GameServer.Gateway/Combat/ChargeEffects.cs
+@@ -101,6 +101,7 @@ public static class ChargeEffects
+         F(Stat.LightningDamagePlusPctPerFrenzyCharge, Stat.LightningDamagePlusPct),
+         F(Stat.ColdDamagePlusPctPerFrenzyCharge, Stat.ColdDamagePlusPct),
+         F(Stat.ElementalDamagePlusPctPerFrenzyCharge, Stat.ElementalDamagePlusPct),
++        F(Stat.AttackDamagePlusPctPerFrenzyCharge, Stat.AttackDamagePlusPct),
+         F(Stat.EvasionRatingPlusPctPerFrenzyCharge, Stat.EvasionRatingPlusPct),
+         F(Stat.GlobalDefencesPlusPctPerFrenzyCharge, Stat.GlobalDefencesPlusPct),
+         F(Stat.SpellSuppressionChancePctPerFrenzyCharge, Stat.BaseSpellSuppressionChancePct),
+diff --git a/src/GameServer.Gateway/Connection/Program.cs b/src/GameServer.Gateway/Connection/Program.cs
+index 87a4339e0..5154d1832 100644
+--- a/src/GameServer.Gateway/Connection/Program.cs
++++ b/src/GameServer.Gateway/Connection/Program.cs
+@@ -30,16 +30,19 @@ using GameServer.Core;
+ // them (Agents/docs/dev/databases.md). Its lines go to the server log; for the commands below, which print JSON on
+ // standard output, to standard error. A server run's standard error holds only failures (live.ps1 stops on any line).
+ Action<string> sqlLog = args.Length == 0 ? Console.WriteLine : Console.Error.WriteLine;
++// ClientTables reads Game_CLIENT_DB once, when it is first used: the path is worked out here without it, so the mods'
++// client table edits (ModClientTables) can point it at the edited copy.
++string clientDb = Environment.GetEnvironmentVariable("Game_CLIENT_DB") ?? Path.Combine("data", "client.db");
+ try
+ {
+     // With the mods' new areas (mod.json "areas") after the game's own rows.
+     var modAreas = GameServer.Core.Accounts.ModAreas.On;
+-    GameServer.Storage.ModAreaRows.Update(ClientTables.DefaultPath, modAreas, sqlLog);
++    GameServer.Storage.ModAreaRows.Update(clientDb, modAreas, sqlLog);
+     // The level generator's WorldAreas (the game files with the same areas) is read now: an area it cannot make, or
+     // makes at another row, stops the start instead of the first time the area is generated.
+     if (modAreas.Count > 0)
+     {
+-        var rows = GameServer.Storage.ModAreaRows.RowsOf(ClientTables.DefaultPath);
++        var rows = GameServer.Storage.ModAreaRows.RowsOf(clientDb);
+         if (File.Exists(GameServer.Data.Ggpk.GamePack.DefaultFile))
+             GameServer.Data.Dat.DatAppend.CheckRows(rows, GameServer.Data.Ggpk.GamePack.Default.Read("Data/WorldAreas.datc64"));
+         LeceHandshake.Configure(modAreas, GameServer.Core.Accounts.ModAreaDigest.Compute(modAreas, rows));
+@@ -48,9 +51,15 @@ try
+ catch (Exception e) when (e is GameServer.Storage.SqlUpdateException or IOException or InvalidDataException
+     or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException or GameServer.Data.Dat.DatFormatException)
+ {
+-    Console.Error.WriteLine($"[gateway] {ClientTables.DefaultPath} can't be built: {e.Message}");
++    Console.Error.WriteLine($"[gateway] {clientDb} can't be built: {e.Message}");
+     return 1;
+ }
++if (ModClientTables.Prepare(clientDb, sqlLog) is var editedDb && editedDb != clientDb)
++{
++    Environment.SetEnvironmentVariable("Game_CLIENT_DB", editedDb);
++    if (!string.Equals(Path.GetFullPath(ClientTables.DefaultPath), Path.GetFullPath(editedDb), StringComparison.OrdinalIgnoreCase))
++        Console.Error.WriteLine($"[mods] client tables: {ClientTables.DefaultPath} was already in use; the mods' edits are not read");
++}
+ 
+ // `commands`: one JSON line per chat command ({"name", "usage", "args"}) for tools such as the desktop launcher, then
+ // exit; nothing starts. `values <kind>`: what an argument of that kind can be ({"value", "detail"}), from the Gateway's
+diff --git a/src/GameServer.Gateway/Item/StatConditions.cs b/src/GameServer.Gateway/Item/StatConditions.cs
+index f20dd5387..064963837 100644
+--- a/src/GameServer.Gateway/Item/StatConditions.cs
++++ b/src/GameServer.Gateway/Item/StatConditions.cs
+@@ -415,6 +415,9 @@ public static class StatConditions
+         plain = plain switch
+         {
+             "attack_skills_damage_+%" => "attack_damage_+%",
++            // Raider's "more chance to Evade Attacks during Onslaught" and "chance to Avoid Elemental Ailments while Phasing".
++            "raider_chance_to_evade_attacks_+%_final" => "chance_to_evade_attacks_+%_final",
++            "avoid_elemental_ailments_%" => "avoid_all_elemental_status_%",
+             "resist_all_elements_+%" => "base_resist_all_elements_%",
+             "evasion_+%" => "evasion_rating_+%",
+             // The tree spells the global one without "global" on its conditional rows (Staff Mastery's "30% increased
+diff --git a/src/GameServer.Gateway/Modding/ModClientTables.cs b/src/GameServer.Gateway/Modding/ModClientTables.cs
+new file mode 100644
+index 000000000..780e6024a
+--- /dev/null
++++ b/src/GameServer.Gateway/Modding/ModClientTables.cs
+@@ -0,0 +1,195 @@
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using GameServer.Core.Accounts;
++using Microsoft.Data.Sqlite;
++
++/// <summary>
++/// Client table edits a mod brings (Agents/docs/dev/modding.md): beside its code, a mod that is on may keep JSON files in
++/// <c>client-tables/</c>, each changing rows of the client's tables, as a client mod changes the tables the game client
++/// reads (LECE's <c>.datpatch.json</c> <c>modify</c>), so the server reads what the client shows. The Gateway applies
++/// them to a copy of client.db (<c>client.mods.db</c> beside it, made again only when client.db or an edit file changes)
++/// and reads that copy; client.db itself is never written, so turning the mod off gives the stock tables back.
++/// <para>A file is <c>{"edits": [ ... ]}</c>; an edit names a table, the rows (<c>where</c>: column values, all equal),
++/// and either <c>set</c> (column values) or <c>"delete": true</c>. A value is a JSON number, string, bool, null or list;
++/// <c>{"row": "Stats", "where": {"Id": "evasion_rating_+%"}}</c> stands for that row's <c>_row</c>, anywhere a value can
++/// be (inside lists too), so a file names rows by their ids rather than by row numbers of one client build. An edit that
++/// matches no row (or not <c>expect</c> rows) or names a missing table or column fails the whole set: the Gateway then
++/// reads client.db as it is and says why.</para>
++/// </summary>
++public static class ModClientTables
++{
++    public const string Folder = "client-tables";
++
++    /// <summary>The client.db the Gateway should read: <paramref name="basePath"/> when no mod that is on brings edits (or
++    /// they fail), else the edited copy.</summary>
++    public static string Prepare(string basePath, Action<string> log)
++    {
++        var files = ModFolders.Roots(Folder)
++            .SelectMany(dir => Directory.EnumerateFiles(dir, "*.json").Order(StringComparer.Ordinal)
++                .Select(f => (Mod: Path.GetFileName(Path.GetDirectoryName(dir))!, File: f)))
++            .ToList();
++        if (files.Count == 0 || !File.Exists(basePath)) return basePath;
++        string target = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(basePath))!, "client.mods.db");
++        string stampPath = target + ".stamp";
++        try
++        {
++            var edits = files.Select(f => (f.Mod, Name: Path.GetFileName(f.File), Text: File.ReadAllText(f.File))).ToList();
++            string stamp = Stamp(basePath, edits);
++            if (File.Exists(target) && File.Exists(stampPath) && File.ReadAllText(stampPath) == stamp)
++            {
++                log($"[mods] client tables: {edits.Count} edit file(s) from {string.Join(", ", edits.Select(e => e.Mod).Distinct())} ({Path.GetFileName(target)}, unchanged)");
++                return target;
++            }
++            if (File.Exists(stampPath)) File.Delete(stampPath);
++            foreach (string stale in new[] { target, target + "-wal", target + "-shm" })
++                if (File.Exists(stale)) File.Delete(stale);
++            using (var source = Open(basePath, SqliteOpenMode.ReadOnly))
++            using (var copy = Open(target, SqliteOpenMode.ReadWriteCreate))
++                source.BackupDatabase(copy);
++            int rows = 0;
++            using (var db = Open(target, SqliteOpenMode.ReadWrite))
++            {
++                using var tx = db.BeginTransaction();
++                foreach (var (mod, name, text) in edits)
++                    rows += Apply(db, tx, mod + "/" + Folder + "/" + name, text);
++                tx.Commit();
++                using var checkpoint = db.CreateCommand();
++                checkpoint.CommandText = "PRAGMA wal_checkpoint(TRUNCATE)";
++                checkpoint.ExecuteNonQuery();
++            }
++            File.WriteAllText(stampPath, stamp);
++            log($"[mods] client tables: {rows} row(s) changed by {edits.Count} edit file(s) from {string.Join(", ", edits.Select(e => e.Mod).Distinct())} ({Path.GetFileName(target)})");
++            return target;
++        }
++        catch (Exception e) when (e is IOException or JsonException or SqliteException or InvalidDataException or UnauthorizedAccessException)
++        {
++            log($"[mods] client tables: the mods' edits are not applied, the Gateway reads {Path.GetFileName(basePath)} as it is: {e.Message}");
++            return basePath;
++        }
++    }
++
++    // client.db's own updates (it changes only through them) and every edit file's text.
++    static string Stamp(string basePath, IEnumerable<(string Mod, string Name, string Text)> edits)
++    {
++        var text = new StringBuilder("v1\n");
++        using (var db = Open(basePath, SqliteOpenMode.ReadOnly))
++        using (var c = db.CreateCommand())
++        {
++            c.CommandText = "SELECT name, hash FROM updates ORDER BY name";
++            using var r = c.ExecuteReader();
++            while (r.Read()) text.Append(r.GetString(0)).Append(' ').Append(r.GetString(1)).Append('\n');
++        }
++        foreach (var (mod, name, body) in edits) text.Append(mod).Append('/').Append(name).Append('\n').Append(body).Append('\n');
++        return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text.ToString())));
++    }
++
++    static SqliteConnection Open(string path, SqliteOpenMode mode)
++    {
++        var db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Mode = mode, Pooling = false }.ToString());
++        db.Open();
++        return db;
++    }
++
++    /// <summary>Applies one edit file; returns the rows it changed or deleted.</summary>
++    public static int Apply(SqliteConnection db, SqliteTransaction tx, string source, string json)
++    {
++        var root = JsonNode.Parse(json, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true })
++            as JsonObject ?? throw new InvalidDataException($"{source}: not a JSON object");
++        if (root["edits"] is not JsonArray list) throw new InvalidDataException($"{source}: no \"edits\" list");
++        int changed = 0, index = 0;
++        foreach (var node in list)
++        {
++            string where = $"{source}, edit {index++}";
++            if (node is not JsonObject edit || edit["table"]?.GetValue<string>() is not { Length: > 0 } table)
++                throw new InvalidDataException($"{where}: no table");
++            var columns = Columns(db, tx, table, where);
++            if (edit["where"] is not JsonObject match || match.Count == 0) throw new InvalidDataException($"{where}: no \"where\"");
++            bool delete = edit["delete"]?.GetValue<bool>() == true;
++            var set = edit["set"] as JsonObject;
++            if (delete == (set is { Count: > 0 })) throw new InvalidDataException($"{where}: give either \"set\" or \"delete\"");
++            using var c = db.CreateCommand();
++            c.Transaction = tx;
++            var sql = new StringBuilder(delete ? $"DELETE FROM {Quote(table)}" : $"UPDATE {Quote(table)} SET ");
++            int p = 0;
++            if (!delete)
++                sql.AppendJoin(", ", set!.Select(s =>
++                {
++                    Require(columns, s.Key, table, where);
++                    c.Parameters.AddWithValue($"$p{p}", Value(db, tx, s.Value, where));
++                    return $"{Quote(s.Key)} = $p{p++}";
++                }));
++            sql.Append(" WHERE ").AppendJoin(" AND ", match.Select(m =>
++            {
++                Require(columns, m.Key, table, where);
++                object value = Value(db, tx, m.Value, where);
++                if (value is DBNull) return $"{Quote(m.Key)} IS NULL";
++                c.Parameters.AddWithValue($"$p{p}", value);
++                return $"{Quote(m.Key)} = $p{p++}";
++            }));
++            c.CommandText = sql.ToString();
++            int rows = c.ExecuteNonQuery();
++            int? expect = edit["expect"]?.GetValue<int>();
++            if (expect is int n ? rows != n : rows == 0)
++                throw new InvalidDataException($"{where}: {table} where {match.ToJsonString()} matched {rows} row(s), expected {(expect?.ToString() ?? "at least 1")}");
++            changed += rows;
++        }
++        return changed;
++    }
++
++    static HashSet<string> Columns(SqliteConnection db, SqliteTransaction tx, string table, string where)
++    {
++        using var c = db.CreateCommand();
++        c.Transaction = tx;
++        c.CommandText = $"SELECT name FROM pragma_table_info({Literal(table)})";
++        var names = new HashSet<string>(StringComparer.Ordinal);
++        using (var r = c.ExecuteReader()) while (r.Read()) names.Add(r.GetString(0));
++        return names.Count > 0 ? names : throw new InvalidDataException($"{where}: client.db has no table {table}");
++    }
++
++    static void Require(HashSet<string> columns, string column, string table, string where)
++    {
++        if (!columns.Contains(column)) throw new InvalidDataException($"{where}: {table} has no column {column}");
++    }
++
++    /// <summary>A JSON value as client.db keeps it: lists as JSON text (their row references resolved), bools as 0/1.</summary>
++    static object Value(SqliteConnection db, SqliteTransaction tx, JsonNode? node, string where) => node switch
++    {
++        null => DBNull.Value,
++        JsonArray array => new JsonArray([.. array.Select(item => Item(db, tx, item, where))]).ToJsonString(),
++        JsonObject reference => Row(db, tx, reference, where),
++        JsonValue v when v.TryGetValue(out bool b) => b ? 1L : 0L,
++        JsonValue v when v.TryGetValue(out long l) => l,
++        JsonValue v when v.TryGetValue(out double d) => d,
++        JsonValue v when v.TryGetValue(out string? s) => s!,
++        _ => throw new InvalidDataException($"{where}: unsupported value {node.ToJsonString()}"),
++    };
++
++    static JsonNode? Item(SqliteConnection db, SqliteTransaction tx, JsonNode? item, string where) =>
++        item is JsonObject reference ? JsonValue.Create(Row(db, tx, reference, where)) : item?.DeepClone();
++
++    /// <summary>A reference: the <c>_row</c> of the one row of <c>row</c> (a table) matching <c>where</c>.</summary>
++    static long Row(SqliteConnection db, SqliteTransaction tx, JsonObject reference, string where)
++    {
++        if (reference["row"]?.GetValue<string>() is not { Length: > 0 } table || reference["where"] is not JsonObject match || match.Count == 0)
++            throw new InvalidDataException($"{where}: a reference is {{\"row\": <table>, \"where\": {{...}}}}, not {reference.ToJsonString()}");
++        var columns = Columns(db, tx, table, where);
++        using var c = db.CreateCommand();
++        c.Transaction = tx;
++        int p = 0;
++        c.CommandText = $"SELECT \"_row\" FROM {Quote(table)} WHERE " + string.Join(" AND ", match.Select(m =>
++        {
++            Require(columns, m.Key, table, where);
++            c.Parameters.AddWithValue($"$r{p}", Value(db, tx, m.Value, where));
++            return $"{Quote(m.Key)} = $r{p++}";
++        })) + " LIMIT 2";
++        var found = new List<long>();
++        using (var r = c.ExecuteReader()) while (r.Read()) found.Add(r.GetInt64(0));
++        return found.Count == 1 ? found[0]
++            : throw new InvalidDataException($"{where}: {table} where {match.ToJsonString()} is {(found.Count == 0 ? "no row" : "more than one row")}");
++    }
++
++    static string Quote(string name) => "\"" + name.Replace("\"", "\"\"") + "\"";
++    static string Literal(string text) => "'" + text.Replace("'", "''") + "'";
++}

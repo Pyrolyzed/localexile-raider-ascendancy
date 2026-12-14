@@ -1,0 +1,42 @@
+{
+  "id": "raiderascendancy",
+  "name": "Raider Ascendancy",
+  "description": "Brings back the Ranger's Raider ascendancy as it was in 3.24 in place of the Warden: its 13 nodes, layout, names, icons, texts, tree background and effects, on the server and in the client's passive tree (Passive Multiplier scales it like any ascendancy). Needs LocalExile with its core patch (core-patch/).",
+  "author": "Pyrolyzed",
+  "version": "1.0.3",
+  "compatibleClientVersions": [
+    "0.7.3-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": true,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "raiderascendancy.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [],
+    "replaces": [
+      "Art/Textures/Interface/2D/2DArt/UIImages/InGame/Classes/Dex/Raider/PassiveSkillScreenBackground.dds",
+      "Art/Textures/Interface/2D/2DArt/UIImages/InGame/Classes/Dex/Raider/PassiveSkillScreenBackground.dds.header",
+      "Art/2DArt/BaseClassIllustrations/RaiderAscendency.dds",
+      "Art/2DArt/BaseClassIllustrations/RaiderAscendency.dds.header"
+    ],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "loadBefore": [
+      "passivemultiplier",
+      "pyrostweaks"
+    ]
+  }
+}

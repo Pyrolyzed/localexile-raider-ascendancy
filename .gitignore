@@ -1,0 +1,9 @@
+out/
+bin/
+obj/
+*.user
+
+# Generated from game data (the user's client / Path of Building's tree export): never commit.
+mods/raiderascendancy/client-assets/
+tools/RaiderArt/cache/
+*.bak
